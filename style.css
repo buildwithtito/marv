@@ -40,6 +40,31 @@ body.marv-experience {
 }
 
 /* ==========================================================================
+   SMOOTH REVEAL ON SCROLL
+   ========================================================================== */
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ==========================================================================
 1. SNAP FLASH LAYER & HOOK OVERLAY
    ========================================================================== */
 
@@ -231,22 +256,22 @@ body.marv-experience {
 
 .hero-split-stage {
     position: relative;
-    padding: 130px 5% 80px 5%;
+    padding: 108px 5% 60px 5%;
     min-height: 100vh;
     display: flex;
     align-items: center;
 
     /* Feathered Bottom Mask */
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%);
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 86%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 86%, rgba(0, 0, 0, 0) 100%);
 }
 
 .hero-container {
     max-width: 1300px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 48px;
     align-items: center;
     width: 100%;
 }
@@ -261,12 +286,12 @@ body.marv-experience {
 .portrait-frame-card {
     position: relative;
     width: 100%;
-    max-width: 380px;
+    max-width: 340px;
     border-radius: 20px;
     overflow: hidden;
     border: 1px solid var(--border-subtle);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
-    margin-bottom: 24px;
+    margin-bottom: 18px;
 }
 
 .frame-halo {
@@ -290,31 +315,32 @@ body.marv-experience {
     bottom: 0;
     left: 0;
     width: 100%;
-    padding: 20px;
+    padding: 16px 20px;
     background: linear-gradient(180deg, transparent 0%, rgba(9, 9, 11, 0.95) 100%);
 }
 
 .portrait-card-footer h3 {
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: 1.1rem;
 }
 
 .portrait-card-footer span {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--accent-gold);
 }
 
 .hero-bio-p {
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     color: var(--text-muted);
     max-width: 480px;
-    margin-bottom: 28px;
-    line-height: 1.6;
+    margin-bottom: 22px;
+    line-height: 1.55;
 }
 
 .hero-action-buttons {
     display: flex;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 14px;
 }
 
 .btn-primary-gold {
@@ -323,7 +349,7 @@ body.marv-experience {
     gap: 10px;
     background: var(--accent-gold);
     color: #000000;
-    padding: 14px 28px;
+    padding: 13px 26px;
     border-radius: 30px;
     text-decoration: none;
     font-weight: 700;
@@ -342,7 +368,7 @@ body.marv-experience {
     background: var(--card-dark);
     color: var(--text-white);
     border: 1px solid var(--border-subtle);
-    padding: 14px 28px;
+    padding: 13px 26px;
     border-radius: 30px;
     text-decoration: none;
     font-weight: 600;
@@ -361,7 +387,10 @@ button.btn-secondary-dark {
 
 /* RIGHT SIDE: Vertical Infinite Video Wall */
 .hero-right-gallery {
-    height: 580px;
+    height: 480px;
+    max-width: 450px;
+    width: 100%;
+    justify-self: center;
     overflow: hidden;
     position: relative;
 }
@@ -369,7 +398,7 @@ button.btn-secondary-dark {
 .vertical-wall-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    gap: 16px;
     height: 100%;
 }
 
@@ -382,16 +411,17 @@ button.btn-secondary-dark {
 .vert-track {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
     will-change: transform;
 }
 
 .col-up .vert-track {
-    animation: vertScrollUp 22s linear infinite;
+    animation: vertScrollUp 24s linear infinite;
 }
 
 .col-down .vert-track {
-    animation: vertScrollDown 22s linear infinite;
+    transform: translateY(-28%);
+    animation: vertScrollDownOffset 24s linear infinite;
 }
 
 .vert-col:hover .vert-track {
@@ -403,9 +433,9 @@ button.btn-secondary-dark {
     100% { transform: translateY(-50%); }
 }
 
-@keyframes vertScrollDown {
-    0% { transform: translateY(-50%); }
-    100% { transform: translateY(0%); }
+@keyframes vertScrollDownOffset {
+    0% { transform: translateY(-28%); }
+    100% { transform: translateY(-78%); }
 }
 
 .vert-card {
@@ -413,8 +443,9 @@ button.btn-secondary-dark {
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--border-subtle);
-    height: 280px;
+    height: 300px;
     flex-shrink: 0;
+    background: var(--card-dark);
 }
 
 .vert-card img,
@@ -486,7 +517,7 @@ button.btn-secondary-dark {
 }
 
 .section-header {
-    margin-bottom: 40px;
+    margin-bottom: 44px;
 }
 
 .title {
@@ -501,39 +532,36 @@ button.btn-secondary-dark {
 }
 
 .portfolio-block {
-    margin-bottom: 50px;
+    margin-bottom: 72px;
+}
+
+.portfolio-block:last-child {
+    margin-bottom: 0;
 }
 
 .category-title {
     font-size: 1.1rem;
     font-family: var(--font-display);
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     color: var(--accent-gold);
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-/* Horizontal Scroll Track */
+/* Horizontal Scroll Track (Scrollbars Hidden) */
 .horizontal-scroll-track {
     display: flex;
     gap: 24px;
     overflow-x: auto;
-    padding-bottom: 16px;
+    padding-bottom: 0;
     scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 .horizontal-scroll-track::-webkit-scrollbar {
-    height: 6px;
-}
-
-.horizontal-scroll-track::-webkit-scrollbar-thumb {
-    background: var(--accent-gold);
-    border-radius: 10px;
-}
-
-.horizontal-scroll-track::-webkit-scrollbar-track {
-    background: var(--card-dark);
+    display: none;
 }
 
 /* Portrait 9:16 Card */
@@ -544,7 +572,7 @@ button.btn-secondary-dark {
     border-radius: 18px;
     overflow: hidden;
     border: 1px solid var(--border-subtle);
-    transition: border-color 0.25s ease, transform 0.25s ease;
+    transition: border-color 0.25s ease, transform 0.25s ease, opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .video-card-portrait:hover {
@@ -569,6 +597,15 @@ button.btn-secondary-dark {
     display: block;
 }
 
+.yt-short-iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
 @media (max-width: 640px) {
     .video-card-portrait {
         width: 290px;
@@ -583,7 +620,7 @@ button.btn-secondary-dark {
     border-radius: 18px;
     overflow: hidden;
     border: 1px solid var(--border-subtle);
-    transition: border-color 0.25s ease, transform 0.25s ease;
+    transition: border-color 0.25s ease, transform 0.25s ease, opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .video-card-landscape:hover {
@@ -641,17 +678,13 @@ button.btn-secondary-dark {
     transform: scale(1.08);
 }
 
-.play-btn:hover {
-    transform: scale(1.08);
-}
-
 .thumb-box.is-playing .play-btn,
 .thumb-box-wide.is-playing .play-btn {
     opacity: 0.35;
 }
 
 .card-info {
-    padding: 16px;
+    padding: 18px;
 }
 
 .card-tag {
@@ -684,13 +717,14 @@ button.btn-secondary-dark {
 
 .eco-card {
     background: var(--card-dark);
-    padding: 28px;
+    padding: 30px;
     border-radius: 18px;
     border: 1px solid var(--border-subtle);
     text-decoration: none;
     color: var(--text-white);
     display: flex;
     flex-direction: column;
+    transition: border-color 0.25s ease, transform 0.25s ease, opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .eco-card.featured-gold {
@@ -728,7 +762,7 @@ button.btn-secondary-dark {
 
 /* START A BRIEF SECTION */
 .brief-section {
-    padding: 90px 0 44px 0;
+    padding: 96px 0 48px 0;
     border-top: 1px solid var(--border-subtle);
     background: var(--bg-dark);
 }
@@ -746,11 +780,15 @@ button.btn-secondary-dark {
     font-weight: 700;
     letter-spacing: 2px;
     color: var(--accent-gold);
-    margin-bottom: 28px;
+    margin-bottom: 32px;
 }
 
 .brief-field-group {
-    margin-bottom: 28px;
+    margin-bottom: 38px;
+}
+
+.brief-field-group:last-child {
+    margin-bottom: 0;
 }
 
 .brief-field-label {
@@ -759,7 +797,7 @@ button.btn-secondary-dark {
     font-weight: 700;
     letter-spacing: 1.6px;
     color: var(--text-muted);
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .brief-underline-input {
@@ -1066,22 +1104,11 @@ button.btn-secondary-dark {
 }
 
 .consult-yellow-script {
-    font-family: var(--font-script);
     font-style: italic;
     font-size: 1.75rem;
-    color: var(--accent-gold);
     line-height: 1;
     margin-bottom: -4px;
     z-index: 2;
-}
-
-.consult-white-bold {
-    font-family: var(--font-display);
-    font-size: 2.1rem;
-    font-weight: 800;
-    color: var(--text-white);
-    line-height: 1.05;
-    letter-spacing: -0.8px;
 }
 
 .consult-subtext {
@@ -1143,7 +1170,6 @@ button.btn-secondary-dark {
 }
 
 .consult-path-card h3 {
-    font-family: var(--font-display);
     font-size: 1.18rem;
     font-weight: 800;
     margin-bottom: 8px;
@@ -1175,7 +1201,7 @@ button.btn-secondary-dark {
     .hero-container { grid-template-columns: 1fr; }
     .about-grid { grid-template-columns: 1fr; }
     .brief-layout { grid-template-columns: 1fr; }
-    .hero-right-gallery { height: 400px; }
+    .hero-right-gallery { height: 420px; max-width: 420px; }
     .white-bold { font-size: 3.8rem; }
 }
 
@@ -1270,6 +1296,10 @@ button.btn-secondary-dark {
     transform: rotate(90deg);
 }
 
+/* ==========================================================================
+   CLIENT RECEIPTS / ENDLESS SCREENSHOT STRIP
+   ========================================================================== */
+
 .receipts-section {
     padding: 80px 0;
     background: var(--bg-dark);
@@ -1277,7 +1307,26 @@ button.btn-secondary-dark {
 }
 
 .receipts-track {
+    overflow: hidden;
     align-items: flex-start;
+}
+
+.receipts-marquee-track {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    width: max-content;
+    will-change: transform;
+    animation: receiptScroll 36s linear infinite;
+}
+
+.receipts-track:hover .receipts-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes receiptScroll {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
 }
 
 .receipt-card {
